@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASEAN Data Atlas — Eleven Nations in Numbers</title>
+<meta name="description" content="Eleven ASEAN nations compared on twelve indicators, with six years of growth history and a full breakdown of Indonesia's 38 provinces. Every figure sourced.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">ASEAN <b>Data Atlas</b></a>
+  <nav class="main" aria-label="Sections">
+    <a href="#/">Overview</a>
+    <a href="#/country/IDN">Indonesia</a>
+    <a href="#/compare/IDN/VNM/THA">Compare</a>
+    <a href="#/provinces">Provinces</a>
+    <a href="#/sources">Sources</a>
+  </nav>
+  <div class="searchbox">
+    <input id="search" type="search" placeholder="Search a country or province…" aria-label="Search countries and provinces" autocomplete="off">
+    <div id="searchResults" hidden></div>
+  </div>
+</header>
+<main id="view" aria-live="polite"></main>
+<footer>
+  <p><strong>ASEAN Data Atlas</strong> — an independent reference built from published official statistics. Figures: World Bank World Development Indicators 2024 (life expectancy 2023), United Nations World Population Prospects 2024, BPS — Statistics Indonesia, IMF World Economic Outlook, ASEAN Secretariat. See <a href="#/sources">Sources &amp; method</a> for the full list. This site works fully offline; it fetches nothing.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

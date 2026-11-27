@@ -1,0 +1,143 @@
+/* ASEAN Data Atlas — original design.
+   Palette: deep ink navy, teal, amber on warm paper. System font stacks
+   only, so the site needs no font files and no network. */
+:root {
+  --ink: #122b33;
+  --teal: #0e7c7b;
+  --teal-soft: #e3f0ef;
+  --teal-mid: #2a9d8f;
+  --amber: #f2a33c;
+  --paper: #f7f4ec;
+  --card: #ffffff;
+  --line: #d9d2c2;
+  --muted: #5c6b70;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.55;
+}
+a { color: var(--teal); }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Header */
+header.top {
+  background: var(--ink); color: #f7f4ec; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+}
+.brand { font-family: var(--serif); font-size: 22px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: .3px; }
+.brand b { color: var(--amber); }
+nav.main { display: flex; flex-wrap: wrap; gap: 4px; }
+nav.main a {
+  color: #cfe0dc; text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: 14px;
+}
+nav.main a:hover { background: rgba(255,255,255,.12); color: #fff; }
+nav.main a.active { background: var(--teal); color: #fff; }
+.searchbox { margin-left: auto; position: relative; }
+.searchbox input {
+  padding: 8px 12px; border-radius: 20px; border: 1px solid #4a6b70;
+  background: #0c2229; color: #fff; width: 210px; font-size: 14px;
+}
+.searchbox input::placeholder { color: #8fa8a6; }
+#searchResults {
+  position: absolute; right: 0; top: 40px; background: #fff; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; min-width: 260px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2); z-index: 10; overflow: hidden;
+}
+#searchResults a { display: block; padding: 9px 12px; text-decoration: none; color: var(--ink); font-size: 14px; }
+#searchResults a:hover { background: var(--teal-soft); }
+#searchResults .noresult { display: block; padding: 9px 12px; font-size: 14px; color: var(--muted); }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; }
+
+/* Hero */
+.hero { padding: 34px 0 8px; }
+.hero.slim { padding-top: 18px; }
+.kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: var(--teal); font-weight: 700; margin: 0 0 8px; }
+h1 { font-family: var(--serif); font-size: 44px; line-height: 1.08; margin: 0 0 12px; }
+.lede { font-size: 18px; color: #33474d; max-width: 720px; margin: 0 0 14px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+.btn {
+  display: inline-block; background: var(--teal); color: #fff; border: none;
+  padding: 11px 18px; border-radius: 8px; font-size: 15px; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: #0a6362; }
+.btn.ghost { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+.btn.small { padding: 8px 14px; font-size: 14px; }
+
+/* Coverage strip */
+.coverage {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; margin: 22px 0;
+}
+.coverage div { background: var(--card); padding: 14px 10px; text-align: center; }
+.coverage strong { display: block; font-family: var(--serif); font-size: 26px; color: var(--teal); }
+.coverage span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+/* Panels + grids */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 18px 0; }
+.panel h2 { font-family: var(--serif); font-size: 22px; margin: 0 0 10px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid2 .panel { margin: 0; }
+.hint { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.src { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.crumbs { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
+
+/* KPI cards */
+.kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 18px 0; }
+.kpis div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 12px; }
+.kpis strong { display: block; font-family: var(--serif); font-size: 22px; color: var(--teal); }
+.kpis span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+
+/* Tables */
+.tablewrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.data th, table.data td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #e8e2d2; white-space: nowrap; }
+table.data thead th { background: var(--teal-soft); font-size: 13px; text-transform: uppercase; letter-spacing: .4px; }
+table.data thead th a { color: var(--ink); text-decoration: none; }
+table.data tbody tr:hover { background: #f2efe4; }
+table.data td.cname { font-weight: 600; }
+table.data td.best { background: #fdf3dd; font-weight: 700; }
+table.data.compare td { white-space: normal; }
+
+/* Charts (SVG) */
+.chart svg { display: block; }
+.chart-label { font: 13px var(--sans); fill: var(--ink); }
+.chart-value { font: 12.5px var(--sans); font-weight: 600; fill: var(--ink); }
+.chart-tick { font: 12px var(--sans); fill: var(--muted); }
+.chart-grid { stroke: #e8e2d2; stroke-width: 1; }
+.chart-zero { stroke: #b9b09a; stroke-width: 1; }
+.chart-line { stroke: var(--teal); stroke-width: 2.5; }
+.chart-dot { fill: var(--amber); stroke: #fff; stroke-width: 1.5; }
+
+/* Compare form */
+.compare-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 16px; }
+.compare-form label { font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
+.compare-form select { padding: 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; background: #fff; }
+
+ul.notes { margin: 0; padding-left: 20px; }
+ul.notes li { margin-bottom: 8px; }
+
+footer {
+  border-top: 1px solid var(--line); margin-top: 30px; padding: 18px 20px 30px;
+  font-size: 13.5px; color: var(--muted); max-width: 1080px; margin-left: auto; margin-right: auto;
+}
+footer a { color: var(--teal); }
+
+/* Phones */
+@media (max-width: 760px) {
+  h1 { font-size: 32px; }
+  .lede { font-size: 16px; }
+  .coverage { grid-template-columns: repeat(3, 1fr); }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .grid2 { grid-template-columns: 1fr; }
+  .searchbox { margin-left: 0; width: 100%; }
+  .searchbox input { width: 100%; }
+  .panel { padding: 16px; }
+  header.top { padding: 12px 14px; }
+}
